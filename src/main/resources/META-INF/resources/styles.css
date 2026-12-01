@@ -1,0 +1,107 @@
+/* ===== Cashflow — tema ===== */
+html {
+  --lumo-primary-color: #1d4ed8;
+  --lumo-primary-color-50pct: rgba(29, 78, 216, 0.5);
+  --lumo-primary-text-color: #1d4ed8;
+  --lumo-body-text-color: #111827;
+  --lumo-secondary-text-color: #4b5563;
+  --lumo-error-text-color: #b91c1c;
+  --lumo-error-color: #b91c1c;
+  --lumo-success-text-color: #047857;
+  --lumo-success-color: #047857;
+  --cf-bg: #f3f4f6;
+  --cf-card: #ffffff;
+  --cf-border: #d1d5db;
+  --cf-income: #047857;
+  --cf-expense: #b91c1c;
+  background: var(--cf-bg);
+}
+
+body { background: var(--cf-bg); margin: 0; }
+
+/* kursor pointer pada elemen interaktif */
+vaadin-button, vaadin-menu-bar-button, vaadin-menu-bar-item, vaadin-context-menu-item,
+vaadin-drawer-toggle, vaadin-side-nav-item, vaadin-grid-sorter, vaadin-select, vaadin-tab,
+vaadin-upload-file, a, .proof-thumb, .preview-image { cursor: pointer; }
+vaadin-button[disabled] { cursor: not-allowed; }
+
+/* fokus yang jelas (aksesibilitas) */
+:focus-visible { outline: 3px solid #1d4ed8; outline-offset: 2px; }
+
+/* indikator loading */
+.v-loading-indicator {
+  height: 4px;
+  background: linear-gradient(90deg, #1d4ed8, #0ea5e9, #1d4ed8);
+  box-shadow: 0 0 10px rgba(29, 78, 216, 0.7);
+}
+
+/* brand & navbar */
+.brand { font-weight: 800; font-size: 1.25rem; color: var(--lumo-primary-text-color); margin-left: 0.5rem; }
+.account-slot { margin-left: auto; margin-right: 0.5rem; }
+.account-name { font-weight: 600; }
+
+/* halaman */
+.page { background: var(--cf-bg); gap: 0.75rem; overflow: auto; box-sizing: border-box; }
+.page-title { margin: 0; font-size: 1.75rem; color: #111827; }
+.page-hint { margin: 0; color: #4b5563; }
+
+/* kartu ringkasan */
+.summary-row { flex-wrap: wrap; }
+.summary-card {
+  flex: 1 1 200px; background: var(--cf-card); border: 1px solid var(--cf-border);
+  border-radius: 12px; padding: 0.9rem 1.1rem; display: flex; flex-direction: column;
+  box-shadow: 0 1px 3px rgba(17, 24, 39, 0.08);
+}
+.summary-label { font-size: 0.85rem; color: #4b5563; }
+.summary-value { font-size: 1.4rem; font-weight: 700; color: #111827; }
+.summary-value.income { color: var(--cf-income); }
+.summary-value.expense { color: var(--cf-expense); }
+.summary-value.balance { color: #1d4ed8; }
+
+/* toolbar & tombol */
+.toolbar { gap: 0.75rem; }
+.btn-income { background: var(--cf-income); color: #ffffff; }
+.btn-expense { background: var(--cf-expense); color: #ffffff; }
+.btn-ai { background: #6d28d9; color: #ffffff; }
+
+/* badge tipe */
+.type-badge { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 0.8rem; font-weight: 600; }
+.type-badge.income { background: #d1fae5; color: #065f46; }
+.type-badge.expense { background: #fee2e2; color: #991b1b; }
+
+/* bukti */
+.proof-thumb { width: 40px; height: 40px; object-fit: cover; border-radius: 6px; border: 1px solid var(--cf-border); }
+.preview-scroll { max-height: 65vh; overflow: auto; text-align: center; }
+.preview-image { max-width: none; transition: width 0.15s ease; }
+
+/* dialog: header biru, footer abu-abu rata kanan */
+.cf-dialog::part(header) { background: #1d4ed8; color: #ffffff; }
+.cf-dialog::part(title) { color: #ffffff; }
+.cf-dialog::part(footer) {
+  background: #f3f4f6; border-top: 1px solid var(--cf-border); justify-content: flex-end; gap: 0.5rem;
+}
+
+/* halaman login / daftar */
+.auth-page { background: linear-gradient(135deg, #dbeafe, #f3f4f6 60%); }
+.auth-card {
+  width: 100%; max-width: 400px; background: #ffffff; border: 1px solid var(--cf-border);
+  border-radius: 16px; padding: 1.75rem; box-sizing: border-box; display: flex; flex-direction: column;
+  gap: 0.75rem; box-shadow: 0 10px 25px rgba(17, 24, 39, 0.1);
+}
+.auth-card h1 { margin: 0; font-size: 1.6rem; color: #111827; }
+.auth-card p { margin: 0; color: #4b5563; }
+.form-error { color: #b91c1c; font-weight: 600; }
+.form-card {
+  max-width: 520px; background: #ffffff; border: 1px solid var(--cf-border); border-radius: 12px;
+  padding: 1.25rem; display: flex; flex-direction: column; gap: 0.75rem;
+}
+
+/* laporan */
+.share-bar { display: flex; width: 100%; height: 26px; border-radius: 13px; overflow: hidden; background: #e5e7eb; }
+.share-income { background: var(--cf-income); }
+.share-expense { background: var(--cf-expense); }
+h2 { margin: 0.5rem 0 0; font-size: 1.2rem; color: #111827; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}

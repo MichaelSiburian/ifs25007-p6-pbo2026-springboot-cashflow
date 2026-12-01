@@ -1,0 +1,5 @@
+# Hash Jenkinsfile & sonar-project.properties dicek: jangan ubah EOL
+Jenkinsfile text eol=lf
+sonar-project.properties text eol=lf
+mvnw text eol=lf
+*.sh text eol=lf
