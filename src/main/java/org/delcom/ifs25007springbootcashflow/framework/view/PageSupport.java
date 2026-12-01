@@ -51,7 +51,10 @@ final class PageSupport {
         private static Div card(String label, Span value, String kind) {
             Span title = new Span(label);
             title.addClassName("summary-label");
-            value.addClassNames("summary-value", kind);
+            value.addClassName("summary-value");
+	    if (kind != null && !kind.isBlank()) {
+	        value.addClassName(kind.trim());
+	    }
             Div card = new Div(title, value);
             card.addClassName("summary-card");
             return card;
